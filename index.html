@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q3 MY National Day Challenge — Flow Slides</title>
+<style>
+  :root{
+    --bg:#06080F; --bar:#0A0F1E; --line:#1E294A;
+    --node:#10182B; --nodeb:#2A3A66; --ink:#ECF1FB; --dim:#93A0C4;
+    --gold:#F0B90B; --teal:#34D39B; --red:#FF4D5E; --amber:#FFA23E; --blue:#45C4FF;
+    --font:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+
+  /* ---------- app bar ---------- */
+  .bar{background:var(--bar);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(240,185,11,.35);
+       padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;flex:0 0 auto}
+  .bar h1{font-size:13px;margin:0;letter-spacing:.4px;white-space:nowrap}
+  .bar .v{font-size:10.5px;color:var(--dim)}
+  .sp{flex:1}
+  .tabs{display:inline-flex;gap:4px;background:#0D1428;border:1px solid var(--nodeb);border-radius:10px;padding:4px}
+  .tabs button{font-family:var(--font);font-size:12px;font-weight:700;color:var(--dim);background:transparent;border:none;
+               padding:8px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
+  .tabs button .n{color:var(--gold);margin-right:6px}
+  .tabs button.on{background:#182242;color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
+  .fsb{font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background:#0D1428;border:1px solid var(--nodeb);
+       border-radius:10px;padding:11px 16px;cursor:pointer}
+  .fsb:hover{border-color:var(--gold)}
+
+  /* ---------- deck / stages ---------- */
+  #deck{flex:1;position:relative;background:var(--bg);overflow:hidden}
+  .slidewrap{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
+  .slidewrap.on{display:flex}
+  .stage{position:relative;width:1920px;height:1080px;flex:0 0 auto;transform-origin:center center;
+         background:#070B16;border:1px solid #131C33;border-radius:6px;
+         background-image:radial-gradient(rgba(140,160,220,.10) 1.2px,transparent 1.2px);background-size:32px 32px}
+  .stage svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+  .shead{position:absolute;left:64px;top:44px}
+  .shead .eb{font-size:15px;font-weight:700;letter-spacing:3px;color:var(--gold)}
+  .shead h2{font-size:44px;margin:6px 0 4px;letter-spacing:1px}
+  .shead p{margin:0;font-size:16px;color:var(--dim)}
+  .shead p b.g{color:var(--gold)} .shead p b.b{color:var(--blue)}
+  .sfoot{position:absolute;left:64px;right:64px;bottom:24px;display:flex;justify-content:space-between;font-size:13.5px;color:#5E6B8F}
+
+  /* phase bands */
+  .band{position:absolute;border:1px solid #26355F;background:linear-gradient(180deg,rgba(24,33,62,.58),rgba(11,17,33,.42));border-radius:22px;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 30px rgba(0,0,0,.25)}
+  .band .bl{position:absolute;top:14px;left:22px;display:flex;align-items:center;gap:12px;font-size:14.5px;font-weight:700;letter-spacing:2.5px;color:var(--ink);white-space:nowrap}
+  .band .bl .bn{width:31px;height:31px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:700;letter-spacing:0;background:rgba(240,185,11,.10);box-shadow:0 0 12px rgba(240,185,11,.28)}
+  .band .bl em{font-style:normal;color:#8A96BC;font-weight:700;letter-spacing:.4px;margin-left:6px;font-size:12.5px}
+  .band.ta .bn{border-color:var(--teal);color:var(--teal);background:rgba(52,211,155,.10);box-shadow:0 0 12px rgba(52,211,155,.28)}
+  .band.tb .bn{border-color:var(--gold);color:var(--gold)}
+
+  .flow{stroke:var(--gold);stroke-width:2.5;fill:none;stroke-dasharray:8 10;animation:dash .7s linear infinite;opacity:.9}
+  .flow.alt{stroke:var(--blue)}
+  .flow.jump{opacity:.38;animation-duration:1.15s}
+  .tether{stroke:#55628F;stroke-width:1.6;fill:none;stroke-dasharray:3 7}
+  @keyframes dash{to{stroke-dashoffset:-18}}
+  .elabel{fill:#AAB6DC;font-size:15px;font-family:var(--font);font-weight:700;letter-spacing:.5px}
+  .elabel.new{fill:var(--gold)}
+  .elabel.alt{fill:var(--blue)}
+  .elabel.note{fill:#6B78A0;font-size:12.5px;letter-spacing:1.5px}
+
+  /* ---------- nodes ---------- */
+  .node{position:absolute;cursor:pointer;user-select:none}
+  .node .box{width:100%;height:100%;background:var(--node);border:2px solid var(--nodeb);border-radius:11px;
+             display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 14px;text-align:center;
+             box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);
+             transition:border-color .15s, box-shadow .15s, transform .15s}
+  .node:hover .box{border-color:var(--gold);box-shadow:0 0 0 1px rgba(240,185,11,.35),0 8px 22px rgba(0,0,0,.55);transform:translateY(-1px)}
+  .node .t{font-size:21px;font-weight:700;line-height:1.15}
+  .node .s{font-size:14.5px;color:var(--dim);line-height:1.2}
+  .node.teal .box{border-color:#1E7A58;box-shadow:inset 4px 0 0 var(--teal)}
+  .node.goldl .box{border-color:#7A6206;box-shadow:inset 4px 0 0 var(--gold)}
+  .node.bluel .box{border-color:#1E5E7A;box-shadow:inset 4px 0 0 var(--blue)}
+  .node.pill .box{border-radius:999px;background:#0D1428;border-color:var(--gold)}
+  .node.pill .t{color:var(--gold);letter-spacing:1.5px;font-size:17px}
+  .node.pill .s{font-size:12.5px}
+  .node.chip .box{border-style:dashed;background:#0C1224;border-color:#3A4C86;border-radius:10px}
+  .node.chip .t{font-size:15px;color:#B9C4E8;font-weight:700}
+  .node.chip .s{font-size:12.5px}
+  .node.chip.warn .box{border-color:#8A6A2A}
+  .node.chip.warn .t{color:#F5CE6B}
+
+  /* timeline node */
+  .node.tl .box{align-items:stretch;padding:11px 18px 9px;border-style:solid;background:#0C1224;border-radius:12px}
+  .node.tl .tlt{font-size:11.5px;letter-spacing:2px;color:var(--dim);font-weight:700;text-align:left;margin-bottom:8px}
+  .node.tl .tlrail{display:flex;align-items:flex-start;gap:12px}
+  .node.tl .td{font-size:13.5px;font-weight:700;color:var(--ink);text-align:center;line-height:1.3;white-space:nowrap}
+  .node.tl .td em{display:block;font-style:normal;color:var(--dim);font-size:11px}
+  .node.tl .td i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 5px;background:var(--gold);box-shadow:0 0 8px rgba(240,185,11,.5)}
+  .node.tl .td.a i{background:var(--amber);box-shadow:0 0 8px rgba(255,162,62,.5)}
+  .node.tl .td.r i{background:var(--red);box-shadow:0 0 8px rgba(255,77,94,.45)}
+  .node.tl .td.c i{background:var(--teal);box-shadow:0 0 8px rgba(52,211,155,.5)}
+  .node.tl .tline{flex:1;height:2px;margin-top:5px;background:repeating-linear-gradient(90deg,#3A4C86 0 6px,transparent 6px 12px)}
+
+  .node.dec .shape,.node.sys .shape{position:absolute;inset:0}
+  .node.dec .shape{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:var(--teal)}
+  .node.dec .shape i{position:absolute;inset:2.5px;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#0E1B22}
+  .node.sys .shape{clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);background:var(--gold)}
+  .node.sys .shape i{position:absolute;inset:2.5px;display:block;clip-path:polygon(8.3% 0,99.7% 0,91.7% 100%,.3% 100%);background:#1A1707}
+  .node.dec .lab,.node.sys .lab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 22px;text-align:center}
+  .node.dec:hover .shape{background:#7FE8C0}
+  .node.sys:hover .shape{background:#FFD84D}
+  .node.dec .t{font-size:19px}.node.dec .s{font-size:13.5px}
+  .node.sys .t{font-size:20px}.node.sys .s{font-size:13.5px}
+
+
+  /* ---------- modal ---------- */
+  .ovl{position:fixed;inset:0;background:rgba(2,4,10,.74);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+  .ovl.show{display:flex}
+  .modal{background:#0E1526;border:1px solid var(--nodeb);border-radius:14px;max-width:620px;width:100%;max-height:86vh;overflow:auto;
+         box-shadow:0 24px 70px rgba(0,0,0,.6)}
+  .mh{position:sticky;top:0;background:#101A32;border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .mh .chip{font-size:10.5px;font-weight:700;letter-spacing:.6px;padding:4px 10px;border-radius:999px;background:var(--gold);color:#241B00;white-space:nowrap}
+  .mh .chip.step{background:#22315E;color:#C9D4F5}
+  .mh h3{font-size:15.5px;margin:0;flex:1}
+  .mh .x{background:#182242;border:none;color:var(--ink);width:30px;height:30px;border-radius:8px;font-size:16px;cursor:pointer;line-height:1}
+  .mh .x:hover{background:#22315E}
+  .mb{padding:20px 18px 22px}
+  .sec{border-left:3px solid var(--nodeb);padding:5px 0 5px 14px;margin:0 0 22px}
+  .sec:last-child{margin-bottom:4px}
+  .sec h4{margin:0 0 9px;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--dim)}
+  .sec p{margin:0;font-size:13.5px;line-height:1.65;color:#D9E1F5}
+  .sec.gold{border-color:var(--gold)}.sec.gold h4{color:var(--gold)}
+
+  @media (prefers-reduced-motion:reduce){.flow{animation:none}.node .box{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div>
+    <h1>Q3 MY NATIONAL DAY CHALLENGE</h1>
+    <div class="v">v15 · 5 Jul 2026 · T&amp;C v3 aligned</div>
+  </div>
+  <div class="sp"></div>
+  <div class="tabs" id="tabs">
+    <button data-s="0" class="on"><span class="n">01</span>Client Journey</button>
+    <button data-s="1"><span class="n">02</span>Validation</button>
+    <button data-s="2"><span class="n">03</span>Reward Fulfilment</button>
+  </div>
+  <button class="fsb" id="fsBtn">⛶ Present</button>
+</div>
+
+<div id="deck">
+  <div class="slidewrap on"><div class="stage" id="cv1">
+    <div class="shead"><div class="eb">01 / 03 · CLIENT SIDE</div><h2>CLIENT JOURNEY MAP</h2><p><b class="g">Gold route</b> = new client · <b class="b">Blue route</b> = existing client · click any box for details</p></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · 1 Aug – 16 Sep 2026</span><span>Internal · v15 · aligned to T&amp;C v3</span></div>
+  </div></div>
+  <div class="slidewrap"><div class="stage" id="cv2">
+    <div class="shead"><div class="eb">02 / 03 · INTERNAL</div><h2>VALIDATION PROCESS</h2><p>Collect → verify → confirm · five T&amp;C checks before any reward is paid · click any box for details</p></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · post-16 Sep 2026</span><span>Internal · v15 · aligned to T&amp;C v3</span></div>
+  </div></div>
+  <div class="slidewrap"><div class="stage" id="cv3">
+    <div class="shead"><div class="eb">03 / 03 · INTERNAL + CLIENT</div><h2>REWARD FULFILMENT</h2><p>One verified list · <b class="g">Track B gold</b> runs alongside <b style="color:var(--teal)">Track A cashback</b> · click any box for details</p></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · fulfilment</span><span>Internal · v15 · aligned to T&amp;C v3</span></div>
+  </div></div>
+
+  <div class="ovl" id="ovl">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="mh"><span class="chip step" id="mChip">STEP</span><h3 id="mTitle"></h3><button class="x" id="mX" aria-label="Close">×</button></div>
+      <div class="mb" id="mBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+
+/* shared mission-rules blurb */
+var MRULE=["Applies to every mission","Only XAUUSD, XAGUSD, XPTUSD and BTCUSD trades count (BTCUSD at 1/10 weight), each held ≥ 2 minutes and opened & closed within the period — and your qualifying net deposit must stay in the account until 16 Sep 2026. Full detail in the two rule cards beneath the missions."];
+
+/* ================= SLIDE 1 — CLIENT JOURNEY ================= */
+var B1=[
+ {x:60,y:168,w:1800,h:304,num:"1",n:"JOIN",c:"new clients open an account · existing clients log in · everyone signs up"},
+ {x:60,y:502,w:1800,h:268,num:"2",n:"TRADE THE MISSIONS",c:"three cumulative missions · both deposit AND volume required"},
+ {x:60,y:800,w:1800,h:224,num:"3",n:"GET REWARDED",c:"verification first · cashback for all who qualify · gold for the first 3"}
+];
+var N1=[
+ {id:"tl",t:"Campaign timeline",s:"1 Aug · 31 Aug · 16 Sep",type:"tl",x:1150,y:60,w:710,h:84,
+  tt:"CAMPAIGN TIMELINE · MT4/MT5 SERVER TIME",
+  dots:[{k:"",lab:"1 AUG",sub:"Start"},{k:"a",lab:"31 AUG",sub:"Gold cut-off"},{k:"r",lab:"16 SEP",sub:"End"}],d:[
+   ["1 August 2026, 00:00:00","Promotion opens. Only deposits and trades made AFTER you register and opt in will count."],
+   ["31 August 2026, 23:59:59","Gold Final Challenge deadline. To compete for the 1g gold bar you must have completed ALL three missions by this moment — the first 3 finishers (by system timestamp) win the gold."],
+   ["16 September 2026, 23:59:59","Promotion closes. All qualifying deposits and trades must be done, and your qualifying net deposit must still be in your account at this point. All times are MT4/MT5 server time."]]},
+ {id:"st",t:"START",type:"pill",x:110,y:224,w:140,h:62,d:[
+   ["The campaign","The Q3 Malaysia National Day Challenge runs from 1 August 2026 00:00:00 to 16 September 2026 23:59:59, MT4/MT5 server time. It is operated by Trademax Global Limited (VFSC No. 40356) for clients residing in Malaysia."],
+   ["What you can earn","Up to USD 35 in cashback across three deposit-and-trade missions — plus a 1g physical gold bar for the first 3 participants who finish all three missions by 31 August."],
+   ["How it works in one line","Join (open an account or log in) → sign up to the promo → complete the missions → get verified → receive your rewards."]]},
+ {id:"lp",t:"Landing page",type:"p",x:300,y:220,w:210,h:70,d:[
+   ["What the client sees","The National Day Challenge campaign page — the three missions, the cashback amounts, the gold bar prize, and the call-to-action to join."],
+   ["Where","Reached via campaign links (ads, EDM, social) or from the promotions area of the TMGM website / App."]]},
+ {id:"ct",t:"Click CTA",type:"p",x:560,y:220,w:200,h:70,d:[
+   ["What happens","The client clicks the join button and the journey splits into two routes: NEW clients (gold) open an account and verify first; EXISTING clients (blue) simply log in. Both routes meet again at the promotion sign-up."],
+   ["Ops note (Janet)","The CTA may not recognise a logged-in user\u2019s CRM login token, which can break the seamless redirect to the Client Portal / promo page. Being raised with the App/CRM team."]]},
+ {id:"nb",t:"New Client",s:"no TMGM account yet",type:"p",cls:"goldl",x:850,y:220,w:210,h:70,d:[
+   ["Who this is","Anyone without a TMGM account. Before joining the challenge they open a live account and pass identity verification — the two gold steps to the right."],
+   ["Keep in mind","Even after the account is approved, nothing counts toward the missions until they opt in to the promotion."]]},
+ {id:"fm",t:"Open Live Account",type:"p",cls:"goldl",x:1120,y:220,w:240,h:70,d:[
+   ["What happens","The new client fills in the Live Account Application: personal details, a Client Portal profile, and at least one MT4 or MT5 live trading account."],
+   ["Good to know","The account must be under the Malaysia entity offering this promotion. Cent accounts and Affiliate / Partner / CPA account types are not eligible for the challenge."]]},
+ {id:"ky",t:"Complete KYC",type:"p",cls:"goldl",x:1420,y:220,w:220,h:70,d:[
+   ["What happens","The client verifies their identity (KYC) — typically proof of identity and address — and waits for approval."],
+   ["Why it matters here","The promotion is only visible / joinable once verification is complete. If a client says they cannot see the promo, unfinished KYC is the first thing to check."],
+   ["Ops note (Janet)","Confirmed behaviour: the promotion appears unavailable until KYC is completed."]]},
+ {id:"eb",t:"Existing Client",s:"already has an account",type:"p",cls:"bluel",x:850,y:360,w:210,h:70,d:[
+   ["Who this is","Anyone who already holds a TMGM account. No new paperwork — they take the short blue route."],
+   ["Check one thing","Their KYC must already be complete; if verification was never finished, the promotion stays hidden until it is."]]},
+ {id:"lg",t:"Log in to Portal",s:"KYC already verified",type:"p",cls:"bluel",x:1120,y:360,w:240,h:70,d:[
+   ["What happens","The existing client logs in to the Client Portal or App with their usual credentials and heads to the promotion page."],
+   ["Then","Straight to the promotion sign-up — remember, nothing counts until they opt in."]]},
+ {id:"op",t:"Opt in · Sign Up Now",type:"p",x:1600,y:295,w:250,h:70,d:[
+   ["Both routes meet here","New and existing clients converge at the same step: open the National Day Challenge on the Promotion Page and click Sign Up Now. From this moment their deposits and eligible trades start counting."],
+   ["The golden rule","Only activity AFTER opt-in counts. A deposit made yesterday, or a trade opened before signing up, does not qualify — the single most common reason clients think they qualified but did not."],
+   ["Who can join","Malaysia residents with a verified (KYC-complete) account. Not eligible: Cent accounts, Affiliate / Partner / CPA accounts, ASIC-entity clients, and any other account type TMGM designates (T&C §3.1). One participation per client — multiple portal accounts under one identity count as a single participation."]]},
+ {id:"m1",t:"Mission 1",s:"$100 · 2 lots → $5",type:"p",x:285,y:575,w:300,h:70,d:[
+   ["The target","Reach USD 100 in cumulative net deposit AND 2 cumulative lots of eligible trading volume. Reward: USD 5 cashback."],
+   ["Both conditions, not either","Hitting the deposit alone or the volume alone is not enough — a client who deposits USD 150 but trades only 1 lot has not completed Mission 1."],
+   ["Cumulative means total-so-far","Everything you deposit and trade after opt-in keeps adding up across the whole promotion — you never start counting from zero again at the next mission."],
+   MRULE]},
+ {id:"m2",t:"Mission 2",s:"$200 · 5 lots → $10",type:"p",x:810,y:575,w:300,h:70,d:[
+   ["The target","Reach USD 200 cumulative net deposit AND 5 cumulative lots. Reward: USD 10 cashback, stacking on top of Mission 1\u2019s USD 5."],
+   ["Worked example","A client who deposited USD 100 for Mission 1 only needs to add USD 100 more (total 200), not a fresh 200. Same for volume: 3 more lots on top of the first 2."],
+   ["Sequence","Missions unlock in order — Mission 2 can only be completed after Mission 1 is done."],
+   MRULE]},
+ {id:"m3",t:"Mission 3",s:"$300 · 10 lots → $20",type:"p",x:1335,y:575,w:300,h:70,d:[
+   ["The target","Reach USD 300 cumulative net deposit AND 10 cumulative lots. Reward: USD 20 cashback — bringing the total to USD 35 (5 + 10 + 20)."],
+   ["The gold connection","Finish this third mission on/before 31 August 2026 and you are in the race for the 1g gold bar — the first 3 finishers by system timestamp win it, on top of the full cashback."],
+   MRULE]},
+ {id:"md",t:"Keep net deposit until 16 Sep",s:"withdrawing below threshold can void rewards",type:"chip",x:525,y:690,w:380,h:58,d:[
+   ["Applies to all 3 missions","This rule sits under the whole mission ladder — whichever mission you are on, the qualifying money must stay put."],
+   ["What \u201Cnet deposit\u201D means","Net deposit = money deposited − internal transfers − withdrawals during the promotion. Internal transfers between your own TMGM accounts do NOT count as deposits."],
+   ["The trap to avoid","Example: deposit USD 300 and complete all missions, then withdraw USD 250 before 16 September — your net deposit drops to USD 50, below the threshold, and the rewards can be cancelled, adjusted or forfeited (T&C §4.3)."]]},
+ {id:"pr",t:"Eligible: XAU · XAG · XPT · BTC (1/10 lot)",s:"hold ≥ 2 min · open & close in period",type:"chip",x:965,y:690,w:430,h:58,d:[
+   ["Applies to all 3 missions","Only these products add trading volume, whichever mission you are working on."],
+   ["Which products count","XAUUSD (gold), XAGUSD (silver), XPTUSD (platinum) and BTCUSD (bitcoin). Trades on anything else — EURUSD, indices, oil — do not add volume."],
+   ["How volume is weighted","Each bullion lot = 1 lot of credit. BTCUSD counts at one-tenth: 1 BTCUSD lot = 0.1 lots of credit, so 10 BTCUSD lots are needed to equal 1 lot toward a mission."],
+   ["Trade rules","Each trade must be held at least 2 minutes and must be opened AND closed within the promotion period. Positions opened before 1 August do not count. Hedged / offsetting / non-genuine trades are excluded. Volume is added up across all your accounts under one identity (T&C §4.4)."]]},
+ {id:"vd",t:"TMGM verifies results",s:"may request documents",type:"sys",x:170,y:855,w:290,h:70,d:[
+   ["What happens","After the promotion closes on 16 September, TMGM checks every participant\u2019s results — missions completed, net deposit still in place, genuine trading, one participation per person — before any reward is paid."],
+   ["What you might notice","A short waiting period, and in some cases a request for supporting documents (T&C §5.1). This is normal — rewards are only released once verification is complete."]]},
+ {id:"en",t:"Results email",s:"registered email",type:"p",x:500,y:855,w:240,h:70,d:[
+   ["What happens","Once verification is complete, eligible participants are notified at their registered email address (T&C §5.2)."],
+   ["For gold winners","The first-3 finishers also receive a separate email with the Reward Delivery Form to collect delivery details for the gold bar (T&C §5.4)."]]},
+ {id:"pA",t:"CASHBACK · UP TO $35",s:"for missions completed",type:"pill",x:800,y:859,w:300,h:62,d:[
+   ["How much","USD 5, 10 and 20 for Missions 1, 2 and 3 — whatever you completed, up to USD 35 in total — credited directly into your trading account."],
+   ["When","Within approximately 15 business days after the eligibility verification process is completed (T&C §5.3)."],
+   ["Fully yours","Once credited, the cashback is unrestricted: withdraw it or trade with it, your choice (T&C §4.5)."]]},
+ {id:"dg",t:"First 3 by 31 Aug?",s:"system timestamp",type:"dec",x:1160,y:840,w:210,h:100,d:[
+   ["The gold gate","The 1g gold bar goes only to the first 3 participants who completed ALL three missions on/before 31 August 2026 23:59:59, ranked by system timestamp — the exact moment the final mission was finished."],
+   ["Either way","Everyone who qualifies keeps their full cashback. This gate only decides who ALSO gets the gold."]]},
+ {id:"pB",t:"+ 1g GOLD BAR",s:"top 3 only · on top of cashback",type:"pill",x:1430,y:859,w:300,h:62,d:[
+   ["Who wins it","Only the first 3 finishers — determined by system timestamp — receive the 1g physical gold bar, in addition to their full USD 35 cashback."],
+   ["Delivery","Winners return the Reward Delivery Form (name, contact, address); the gold is dispatched within ~20 business days after the delivery details are verified (T&C §5.4)."]]},
+ {id:"nE1",t:"Cashback only",type:"chip",x:1170,y:966,w:190,h:44,d:[
+   ["Still a win","Finished 4th or later, or after 31 August? You keep every dollar of cashback you earned — only the gold bar is limited to the first 3 (T&C §4.6)."]]}
+];
+var E1=[
+ {p:[["st","r"],["lp","l"]]},
+ {p:[["lp","r"],["ct","l"]]},
+ {p:[["ct","r"],["nb","l"]]},
+ {p:[["ct","r"],[810,255],[810,395],["eb","l"]],cls:"alt"},
+ {p:[["nb","r"],["fm","l"]]},
+ {p:[["fm","r"],["ky","l"]]},
+ {p:[["ky","r"],[1725,255],["op","t"]]},
+ {p:[["eb","r"],["lg","l"]],cls:"alt"},
+ {p:[["lg","r"],[1540,395],[1540,330],["op","l"]],cls:"alt"},
+ {p:[["op","b"],[1725,486],[120,486],[120,610],["m1","l"]],cls:"jump",lab:"PHASE 1 → PHASE 2",lx:850,ly:478,lcls:"note"},
+ {p:[["m1","r"],["m2","l"]]},
+ {p:[["m2","r"],["m3","l"]]},
+ {p:[[435,645],[435,665]],tether:true},
+ {p:[[960,645],[960,665]],tether:true},
+ {p:[[1485,645],[1485,665]],tether:true},
+ {p:[[435,665],[1485,665]],tether:true},
+ {p:[[715,665],[715,690]],tether:true},
+ {p:[[1180,665],[1180,690]],tether:true},
+ {p:[["m3","r"],[1740,610],[1740,788],[110,788],[110,890],["vd","l"]],cls:"jump",lab:"PHASE 2 → PHASE 3",lx:850,ly:780,lcls:"note"},
+ {p:[["vd","r"],["en","l"]]},
+ {p:[["en","r"],["pA","l"]]},
+ {p:[["pA","r"],["dg","l"]]},
+ {p:[["dg","r"],["pB","l"]],lab:"Yes",lx:1382,ly:880},
+ {p:[["dg","b"],["nE1","t"]],lab:"No",lx:1278,ly:958}
+];
+
+/* ================= SLIDE 2 — VALIDATION ================= */
+var B2=[
+ {x:60,y:168,w:1800,h:212,num:"1",n:"COLLECT THE DATA",c:"promotion closes · BO exports the eligible client list to ACQ"},
+ {x:60,y:410,w:1800,h:370,num:"2",n:"VERIFY EVERY CLIENT",c:"five T&C checks applied before any reward is paid"},
+ {x:60,y:810,w:1800,h:214,num:"3",n:"CONFIRM & HAND OFF",c:"verified list signed off to BO · fulfilment continues on Slide 03"}
+];
+var N2=[
+ {id:"tl2",t:"Validation window",s:"16 Sep → verify → ~15 b.days",type:"tl",x:1150,y:60,w:710,h:84,
+  tt:"VALIDATION WINDOW · AFTER THE PROMO ENDS",
+  dots:[{k:"",lab:"16 SEP",sub:"Promo ends"},{k:"a",lab:"VERIFY",sub:"this process"},{k:"c",lab:"~15 B.DAYS",sub:"cashback after verify"}],d:[
+   ["16 September 2026","The promotion closes at 23:59:59 server time. Everything a client did is now frozen — validation works on this final picture."],
+   ["Verification — this slide","BO exports the eligible list, ACQ manually checks every client against the five T&C cards, and the verified list is confirmed back to BO. The T&C does not promise a fixed duration for this stage."],
+   ["~15 business days after verification","Cashback is credited within approximately 15 business days AFTER the eligibility verification process is completed (T&C §5.3) — the clock starts at verification, not at promo end. In practice BO crediting is manual, roughly a day after the list is confirmed, and the T&C window is the safety buffer. Gold winners are separately emailed ~15 business days after the promo ends (§5.4)."]]},
+ {id:"s2",t:"PROMO ENDS",s:"16 Sep 2026",type:"pill",x:110,y:259,w:200,h:62,d:[
+   ["The trigger","At 23:59:59 server time on 16 September 2026 the promotion closes. No further deposits or trades can qualify, and each client\u2019s net deposit is measured as it stands at this moment."],
+   ["What starts now","The internal clean-up: collect the data, verify every client, and only then release rewards. Nothing is paid automatically."]]},
+ {id:"q1",t:"Request list from BO",s:"ACQ → BO",type:"p",x:430,y:255,w:300,h:70,d:[
+   ["What happens","ACQ asks BO to pull the promotion results — the list of every opted-in client who hit the mission requirements."],
+   ["Straight path, no middlemen","The confirmed flow is: BO provides the list → ACQ verifies → ACQ confirms → BO credits. No separate \u201CData team\u201D step exists in any source document."]]},
+ {id:"qb",t:"BO exports eligible list",s:"tiers · deposits · timestamps",type:"sys",x:850,y:255,w:330,h:70,d:[
+   ["What happens","BO exports the system data for every participant: which mission tier they reached, their net deposits, eligible trading volume, and the completion timestamps."],
+   ["Why timestamps matter","The system timestamps are what later decide the first-3 gold winners — they travel with the list from this point onward (T&C §4.6, §5.4)."]]},
+ {id:"c1",t:"1 · One redemption per client",s:"all accounts under one KYC = one entry",type:"chip",x:240,y:470,w:290,h:64,d:[
+   ["The check","One redemption per client, full stop. A client holding two or three portal accounts under the same identity counts as a single participation, and rewards are capped at client level (T&C §4.2, §4.4)."],
+   ["Plain example","Ali opens two portal accounts and completes the missions on both — he still receives one USD 35 cashback, not two."]]},
+ {id:"c2",t:"2 · Volume aggregated",s:"lots summed across the client's accounts",type:"chip",x:562,y:470,w:290,h:64,d:[
+   ["The check","Trading volume is added up across every account under one KYC identity when assessing the missions (T&C §4.4)."],
+   ["Plain example","1.5 lots of XAUUSD on account A plus 0.5 lots on account B = 2 lots total — Mission 1\u2019s volume requirement is met."]]},
+ {id:"c3",t:"3 · Internal transfers excluded",s:"net deposit = in − transfers − out",type:"chip",x:884,y:470,w:290,h:64,d:[
+   ["The check","Net deposit = deposits − internal transfers − withdrawals. Money moved between the client\u2019s own TMGM accounts does not count as a deposit (T&C §4.3)."],
+   ["Plain example","Siti \u201Cdeposits\u201D USD 300 by transferring it from her other TMGM account — her net deposit is still USD 0 for this promotion."]]},
+ {id:"c4",t:"4 · Genuine trades only",s:"no hedging · ≥ 2-min hold · eligible products",type:"chip",x:1206,y:470,w:290,h:64,d:[
+   ["The check","Hedged, offsetting or otherwise non-genuine trades are excluded. Each eligible trade must be on an eligible product (XAU / XAG / XPT / BTC at 1/10), held at least 2 minutes, opened and closed within the period (T&C §4.4)."],
+   ["Plain example","A 30-second scalp on XAUUSD, or a buy-and-sell hedge opened together, adds zero lots to the missions."]]},
+ {id:"c5",t:"5 · Deposit maintained",s:"qualifying amount stays until 16 Sep",type:"chip",x:1528,y:470,w:290,h:64,d:[
+   ["The check","The qualifying net deposit must still be in place on 16 September 2026, or the rewards can be cancelled, adjusted or forfeited (T&C §4.3)."],
+   ["Plain example","Deposit USD 300, finish all missions, withdraw USD 250 in early September — net deposit falls to USD 50 and the reward is voided."]]},
+ {id:"q2",t:"ACQ manual validation",s:"human check before payout",type:"p",x:150,y:605,w:300,h:70,d:[
+   ["What happens","ACQ manually verifies every client on BO\u2019s list against the five check cards above. Money only moves after a human has signed off — nothing is credited automatically."],
+   ["Why manual","The CRM cannot lock eligible products or enforce these rules by itself, so enforceability rests on this operational check rather than system automation."]]},
+ {id:"d3",t:"Passes all checks?",s:"TMGM final interpretation",type:"dec",x:560,y:590,w:220,h:100,d:[
+   ["The decision","Clients who clear all five checks move to the verified eligible list. Anyone who fails a check — or shows abusive patterns — is excluded."],
+   ["Borderline cases","TMGM holds final interpretation of the T&C (§7); ambiguous cases are decided at TMGM\u2019s discretion rather than paid by default."]]},
+ {id:"rj",t:"EXCLUDED",s:"abuse / ineligible",type:"pill",x:520,y:715,w:300,h:56,d:[
+   ["Outcome","TMGM may reject, disqualify, terminate participation or deduct prizes without notice in cases of abuse or ineligibility (T&C §7)."],
+   ["Common reasons","Duplicate identities claiming twice, volume built on hedged or sub-2-minute trades, net deposit funded by internal transfers or withdrawn early, or ineligible account types — Cent, Affiliate / Partner / CPA, ASIC-entity clients (§3.1)."]]},
+ {id:"q3",t:"Verified eligible list",s:"tier + amounts per client",type:"p",x:170,y:880,w:300,h:70,d:[
+   ["What it contains","The final, human-checked list: each client, the mission tier they genuinely completed, the cashback owed (USD 5 / 15 / 35 cumulative), and the completion timestamps that identify the first-3 gold candidates."],
+   ["Why it matters","This single list is the source of truth for everything that gets paid — cashback and gold both trace back to it."]]},
+ {id:"qc",t:"Confirm list to BO",s:"ACQ sign-off",type:"p",x:570,y:880,w:300,h:70,d:[
+   ["What happens","ACQ signs the verified list off back to BO. From the meeting: crediting is manual and typically follows about a day after the list is confirmed — though it can slip when BO is busy, which is exactly why the T&C quotes a business-day window instead of a date."]]},
+ {id:"hp",t:"READY FOR FULFILMENT",s:"continues on Slide 03",type:"pill",x:970,y:884,w:360,h:62,d:[
+   ["Hand-off","Validation is complete. BO now credits the cashback (~15 business days after verification, §5.3) and the gold track kicks off for the first-3 winners — both shown step by step on Slide 03."]]},
+ {id:"br",t:"ONE LIST · TWO TRACKS",s:"cashback for all · gold for first 3 by timestamp",type:"chip",x:1430,y:884,w:390,h:62,d:[
+   ["One source of truth","The same verified list drives both reward tracks: every qualifying client gets their cashback, and the completion timestamps inside the list determine the three gold winners (T&C §4.6)."]]}
+];
+var E2=[
+ {p:[["s2","r"],["q1","l"]]},
+ {p:[["q1","r"],["qb","l"]]},
+ {p:[["qb","r"],[1740,290],[1740,395],[110,395],[110,640],["q2","l"]]},
+ {p:[["q2","r"],["d3","l"]]},
+ {p:[["d3","r"],[1740,640],[1740,795],[110,795],[110,915],["q3","l"]],lab:"Yes",lx:800,ly:630},
+ {p:[["d3","b"],["rj","t"]],lab:"No",lx:682,ly:706},
+ {p:[["q3","r"],["qc","l"]]},
+ {p:[["qc","r"],["hp","l"]]},
+ {p:[[300,568],[300,605]],tether:true},
+ {p:[[300,568],[1673,568]],tether:true},
+ {p:[[385,534],[385,568]],tether:true},
+ {p:[[707,534],[707,568]],tether:true},
+ {p:[[1029,534],[1029,568]],tether:true},
+ {p:[[1351,534],[1351,568]],tether:true},
+ {p:[[1673,534],[1673,568]],tether:true},
+ {p:[[1330,915],[1430,915]],tether:true}
+];
+
+/* ================= SLIDE 3 — REWARD FULFILMENT ================= */
+var B3=[
+ {x:60,y:168,w:1800,h:150,num:"1",n:"KICK-OFF · ONE VERIFIED LIST",c:"the confirmed list from Slide 02 feeds both reward tracks at once"},
+ {x:60,y:348,w:1800,h:310,num:"A",n:"CASHBACK TRACK",c:"every qualifying client · runs concurrently with Track B",cls:"ta"},
+ {x:60,y:688,w:1800,h:336,num:"B",n:"GOLD TRACK",c:"first 3 finishers only · runs concurrently with Track A",cls:"tb"}
+];
+var N3=[
+ {id:"tl3",t:"Fulfilment clocks",s:"two different anchors",type:"tl",x:1150,y:60,w:710,h:84,
+  tt:"FULFILMENT CLOCKS · TWO DIFFERENT ANCHORS",
+  dots:[{k:"",lab:"LIST CONFIRMED",sub:"validation done"},{k:"c",lab:"~15 B.DAYS",sub:"cashback · post-verify"},{k:"a",lab:"~20 B.DAYS",sub:"gold · post-details"}],d:[
+   ["Cashback clock — anchored to verification","Cashback is credited within ~15 business days AFTER the eligibility verification process is completed (T&C §5.3) — not after the promo end. In practice BO crediting is manual, typically about a day after the list is confirmed; the T&C window is the safety buffer for busy periods."],
+   ["Gold winner email — anchored to promo end","The first-3 winners are contacted at their registered email within ~15 business days after the promotion ENDS (T&C §5.4) — a different anchor from the cashback clock. The email carries the Reward Delivery Form."],
+   ["Gold dispatch — anchored to delivery details","Once a winner returns the form and the details are verified, the 1g gold bar is dispatched within ~20 business days (T&C §5.4). No details returned → the prize may be forfeited."]]},
+ {id:"s3",t:"VERIFIED LIST",s:"from Slide 02",type:"pill",x:110,y:234,w:220,h:62,d:[
+   ["The input","The final, human-checked list from the validation process: every qualifying client, the mission tier they genuinely completed, the cashback owed, and the completion timestamps that identify the first-3 gold candidates."],
+   ["One source of truth","Everything paid on this slide — cashback and gold alike — traces back to this single list. Nothing is credited that is not on it."]]},
+ {id:"cc3",t:"Top 3 get BOTH tracks",s:"concurrent · not either/or",type:"chip",x:400,y:233,w:380,h:66,d:[
+   ["Concurrent, not a choice","Cashback and gold are two parallel rewards. A first-3 finisher receives the full USD 35 cashback AND the 1g gold bar (T&C §4.6)."],
+   ["Plain example","Client finishing 2nd on 28 August: USD 35 cashback via Track A + 1g gold via Track B. Client finishing 4th: the same USD 35 cashback — only the gold is missed."]]},
+ {id:"f1",t:"Send list to BO",s:"for crediting",type:"p",cls:"teal",x:202,y:435,w:280,h:70,d:[
+   ["What happens","ACQ hands BO the verified eligible client list — the sign-off that authorises crediting. BO works strictly from this list; no client is added or adjusted at this stage."]]},
+ {id:"f2",t:"BO credits cashback",s:"to client's eligible account",type:"sys",x:624,y:435,w:330,h:70,d:[
+   ["What happens","The BO team credits the cashback directly into each eligible client\u2019s trading account. Crediting is manual — typically about a day after the list is confirmed, though it can slip when BO is busy, which is why the T&C quotes a business-day window rather than a date."],
+   ["Once credited","The cashback is unrestricted — the client can withdraw it or trade with it immediately (T&C §4.5)."]]},
+ {id:"a2",t:"Client receives up to $35",s:"~15 b.days post-verification",type:"p",cls:"teal",x:1096,y:435,w:320,h:70,d:[
+   ["How much","USD 5 + 10 + 20 for Missions 1–3 — whatever the client completed, up to USD 35 in total."],
+   ["When","Within ~15 business days AFTER the eligibility verification process is completed — not after promo end (T&C §5.3). Clients are notified at their registered email (§5.2)."]]},
+ {id:"dA",t:"DONE",type:"pill",x:1558,y:439,w:160,h:62,d:[
+   ["Outcome","Every verified client holds their cashback, free to withdraw or trade. Track A is complete."]]},
+ {id:"pd",t:"PENDING §4.5 — destination account",s:"highest eligible volume · awaiting MKTOP",type:"chip",cls:"warn",x:750,y:545,w:540,h:64,d:[
+   ["The pending rule (§4.5)","Where a client holds more than one eligible account, the cashback goes to the single account with the HIGHEST eligible trading volume; ties or undetermined cases fall to TMGM\u2019s discretion."],
+   ["Status","This destination logic is marked [PENDING MKTOP CONFIRMATION] in the T&C — awaiting Khai Xuan\u2019s confirmation before it is final. Until then, treat it as the working assumption, not a promise."]]},
+ {id:"d2",t:"First 3 by 31 Aug?",s:"system timestamp",type:"dec",x:218,y:760,w:230,h:100,d:[
+   ["The gate","Gold goes ONLY to the first 3 participants who completed ALL three missions on/before 31 August 2026 23:59:59 (server time), ranked by system timestamp — the exact recorded moment the final mission was finished (T&C §4.6, §5.4)."],
+   ["Where the ranking comes from","The timestamps travel inside the verified list exported by BO — no separate judging step, the system record decides."]]},
+ {id:"b1",t:"Email + Delivery form",type:"p",cls:"goldl",x:606,y:775,w:300,h:70,d:[
+   ["What happens","Winners are contacted at their registered email within ~15 business days after the promo ends (T&C §5.4) and fill in the Reward Delivery Form."],
+   ["Info collected","Full name · contact number · delivery address · reward quantity · any campaign-specific requirements. No details returned → the prize may be forfeited."]]},
+ {id:"b2",t:"Admin procures & delivers",s:"~20 b.days post-details",type:"sys",x:1064,y:775,w:330,h:70,d:[
+   ["What happens","ACQ raises a ticket to the Admin team, which completes the procurement, verification and delivery of the 1g gold bars."],
+   ["Timing","Dispatched within ~20 business days after the delivery details are verified (T&C §5.4)."],
+   ["Disclaimer","TMGM is not the manufacturer; defect / warranty issues go to the manufacturer. An equivalent-value substitution is allowed if fulfilment becomes impossible (T&C §6, §4.6)."]]},
+ {id:"dB",t:"GOLD",type:"pill",x:1552,y:779,w:150,h:62,d:[
+   ["Outcome","A top-3 client now holds the full USD 35 cashback AND a 1g physical gold bar. Track B is complete."]]},
+ {id:"nE",t:"Cashback only",type:"chip",x:238,y:915,w:190,h:46,d:[
+   ["Still a win","Finished 4th or later, or after 31 August? The client keeps every dollar of cashback earned — only the gold bar is limited to the first 3 (T&C §4.6)."]]},
+ {id:"gb",t:"Winner email ~15 b.days after promo end",s:"return the delivery form or the prize is forfeited",type:"chip",x:620,y:912,w:520,h:64,d:[
+   ["A different clock","Note the anchor: the winner email runs from the promotion END (16 Sep), while the cashback clock runs from verification completion — two different starting points (T&C §5.4 vs §5.3)."],
+   ["Hard requirement","Winners must return the Reward Delivery Form with valid details; without them the gold may be forfeited."]]}
+];
+var E3=[
+ {p:[["s3","r"],["cc3","l"]]},
+ {p:[["cc3","r"],[820,266],[820,333],[110,333],[110,470],["f1","l"]]},
+ {p:[["cc3","r"],[820,266],[820,333],[110,333],[110,810],["d2","l"]]},
+ {p:[["f1","r"],["f2","l"]]},
+ {p:[["f2","r"],["a2","l"]]},
+ {p:[["a2","r"],["dA","l"]]},
+ {p:[["d2","r"],["b1","l"]],lab:"Yes",lx:462,ly:800},
+ {p:[["b1","r"],["b2","l"]]},
+ {p:[["b2","r"],["dB","l"]]},
+ {p:[["d2","b"],["nE","t"]],lab:"No",lx:345,ly:900},
+ {p:[[789,505],[789,525],[1020,525],[1020,545]],tether:true},
+ {p:[[1229,845],[1229,890],[880,890],[880,912]],tether:true}
+];
+
+var CANVAS={cv1:{nodes:N1,edges:E1,bands:B1},cv2:{nodes:N2,edges:E2,bands:B2},cv3:{nodes:N3,edges:E3,bands:B3}};
+var NODE={}; [].concat(N1,N2,N3).forEach(function(n){NODE[n.id]=n;});
+var SW=1920,SH=1080;
+
+/* ================= geometry ================= */
+function anchor(n,side){
+  var x=n.x,y=n.y,w=n.w,h=n.h;
+  if(n.type==="sys"){ if(side==="l")return[x+0.07*w,y+h/2]; if(side==="r")return[x+0.93*w,y+h/2]; }
+  if(side==="l")return[x,y+h/2]; if(side==="r")return[x+w,y+h/2];
+  if(side==="t")return[x+w/2,y]; return[x+w/2,y+h];
+}
+function pts(e){ return e.p.map(function(q){ return (typeof q[0]==="string") ? anchor(NODE[q[0]],q[1]) : q; }); }
+function pathD(P){
+  var r=12,d="M"+P[0][0]+" "+P[0][1];
+  for(var i=1;i<P.length-1;i++){
+    var a=P[i-1],b=P[i],c=P[i+1];
+    var v1=[b[0]-a[0],b[1]-a[1]],v2=[c[0]-b[0],c[1]-b[1]];
+    var l1=Math.hypot(v1[0],v1[1]),l2=Math.hypot(v2[0],v2[1]);
+    if(l1===0||l2===0)continue;
+    var u1=[v1[0]/l1,v1[1]/l1],u2=[v2[0]/l2,v2[1]/l2];
+    if(u1[0]===u2[0]&&u1[1]===u2[1])continue;
+    var rr=Math.min(r,l1/2,l2/2);
+    d+=" L"+(b[0]-u1[0]*rr)+" "+(b[1]-u1[1]*rr)+" Q"+b[0]+" "+b[1]+" "+(b[0]+u2[0]*rr)+" "+(b[1]+u2[1]*rr);
+  }
+  var e=P[P.length-1]; d+=" L"+e[0]+" "+e[1]; return d;
+}
+
+/* ================= render ================= */
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(cid){
+  var C=CANVAS[cid],cv=document.getElementById(cid);
+  var svgNS="http://www.w3.org/2000/svg";
+  if(C.bands){C.bands.forEach(function(b){
+    var bd=document.createElement("div");
+    bd.className="band"+(b.cls?" "+b.cls:"");
+    bd.style.left=b.x+"px";bd.style.top=b.y+"px";bd.style.width=b.w+"px";bd.style.height=b.h+"px";
+    bd.innerHTML='<span class="bl"><span class="bn">'+esc(b.num)+'</span>'+esc(b.n)+'<em>'+esc(b.c)+'</em></span>';
+    cv.appendChild(bd);
+  });}
+  var svg=document.createElementNS(svgNS,"svg");
+  svg.setAttribute("width",SW);svg.setAttribute("height",SH);
+  var defs=document.createElementNS(svgNS,"defs");
+  defs.innerHTML='<marker id="ah'+cid+'" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#F0B90B"/></marker>'
+                +'<marker id="aa'+cid+'" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#45C4FF"/></marker>'
+                +'<marker id="aj'+cid+'" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#8F7410"/></marker>';
+  svg.appendChild(defs);
+  C.edges.forEach(function(e){
+    var p=document.createElementNS(svgNS,"path");
+    p.setAttribute("d",pathD(pts(e)));
+    p.setAttribute("class",e.tether?"tether":("flow"+(e.cls?" "+e.cls:"")));
+    if(!e.tether)p.setAttribute("marker-end","url(#"+(e.cls==="alt"?"aa":(e.cls==="jump"?"aj":"ah"))+cid+")");
+    svg.appendChild(p);
+    if(e.lab){var t=document.createElementNS(svgNS,"text");t.setAttribute("x",e.lx);t.setAttribute("y",e.ly);t.setAttribute("class","elabel"+(e.lcls?" "+e.lcls:""));t.textContent=e.lab;svg.appendChild(t);}
+  });
+  cv.appendChild(svg);
+  C.nodes.forEach(function(n){
+    var el=document.createElement("div");
+    el.className="node "+(n.type==="p"?"p":n.type)+(n.cls?" "+n.cls:"");
+    el.style.left=n.x+"px";el.style.top=n.y+"px";el.style.width=n.w+"px";el.style.height=n.h+"px";
+    var inner;
+    if(n.type==="dec"||n.type==="sys"){
+      inner='<span class="shape"><i></i></span><span class="lab"><span class="t">'+esc(n.t)+'</span>'+(n.s?'<span class="s">'+esc(n.s)+'</span>':'')+'</span>';
+    }else if(n.type==="tl"){
+      var rail='';
+      n.dots.forEach(function(dt,i){
+        if(i>0)rail+='<span class="tline"></span>';
+        rail+='<span class="td'+(dt.k?" "+dt.k:"")+'"><i></i>'+esc(dt.lab)+'<em>'+esc(dt.sub)+'</em></span>';
+      });
+      inner='<div class="box"><div class="tlt">'+esc(n.tt)+'</div><div class="tlrail">'+rail+'</div></div>';
+    }else{
+      inner='<div class="box"><span class="t">'+esc(n.t)+'</span>'+(n.s?'<span class="s">'+esc(n.s)+'</span>':'')+'</div>';
+    }
+    el.innerHTML=inner;
+    el.addEventListener("click",function(){openNode(n);});
+    cv.appendChild(el);
+  });
+}
+render("cv1");render("cv2");render("cv3");
+
+/* ================= modal ================= */
+var ovl=document.getElementById("ovl"),mTitle=document.getElementById("mTitle"),
+    mBody=document.getElementById("mBody"),mChip=document.getElementById("mChip");
+function openNode(n){
+  mChip.textContent="STEP";mChip.className="chip step";
+  mTitle.textContent=n.t+(n.s?" — "+n.s:"");
+  var h="";
+  n.d.forEach(function(sec){
+    var cls=/pending/i.test(sec[0])?" gold":"";
+    h+='<div class="sec'+cls+'"><h4>'+esc(sec[0])+'</h4><p>'+esc(sec[1])+'</p></div>';
+  });
+  mBody.innerHTML=h;
+  ovl.classList.add("show");
+}
+function closeM(){ovl.classList.remove("show");}
+document.getElementById("mX").addEventListener("click",closeM);
+ovl.addEventListener("click",function(e){if(e.target===ovl)closeM();});
+
+/* ================= tabs / slides ================= */
+var wraps=document.querySelectorAll(".slidewrap"),tabBtns=document.querySelectorAll("#tabs button"),active=0;
+function show(i){
+  active=(i+3)%3;
+  wraps.forEach(function(w,j){w.classList.toggle("on",j===active);});
+  tabBtns.forEach(function(b,j){b.classList.toggle("on",j===active);});
+  fit();
+}
+tabBtns.forEach(function(b){b.addEventListener("click",function(){show(parseInt(b.getAttribute("data-s"),10));});});
+document.addEventListener("keydown",function(e){
+  if(ovl.classList.contains("show")){
+    if(e.key==="Escape")closeM();
+    return;
+  }
+  if(e.key==="ArrowRight")show(active+1);
+  else if(e.key==="ArrowLeft")show(active-1);
+});
+
+/* ================= scale to fit ================= */
+var deck=document.getElementById("deck");
+function fit(){
+  var w=deck.clientWidth,h=deck.clientHeight;
+  var s=(w>0&&h>0)?Math.min(w/(SW+24),h/(SH+24)):0.5;
+  document.querySelectorAll(".stage").forEach(function(st){st.style.transform="scale("+s+")";});
+}
+window.addEventListener("resize",fit);
+fit();
+
+/* ================= fullscreen present ================= */
+document.getElementById("fsBtn").addEventListener("click",function(){
+  try{
+    if(document.fullscreenElement){document.exitFullscreen();}
+    else if(deck.requestFullscreen){deck.requestFullscreen();}
+  }catch(err){}
+});
+if(document.addEventListener){
+  document.addEventListener("fullscreenchange",fit);
+}
+})();
+</script>
+</body>
+</html>
