@@ -134,7 +134,7 @@
 <div class="bar">
   <div>
     <h1>Q3 MY NATIONAL DAY CHALLENGE</h1>
-    <div class="v">v15 · 5 Jul 2026 · T&amp;C v3 aligned</div>
+    <div class="v">v16 · 5 Jul 2026 · T&amp;C v3 aligned</div>
   </div>
   <div class="sp"></div>
   <div class="tabs" id="tabs">
@@ -148,15 +148,15 @@
 <div id="deck">
   <div class="slidewrap on"><div class="stage" id="cv1">
     <div class="shead"><div class="eb">01 / 03 · CLIENT SIDE</div><h2>CLIENT JOURNEY MAP</h2><p><b class="g">Gold route</b> = new client · <b class="b">Blue route</b> = existing client · click any box for details</p></div>
-    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · 1 Aug – 16 Sep 2026</span><span>Internal · v15 · aligned to T&amp;C v3</span></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · 1 Aug – 16 Sep 2026</span><span>Internal · v16 · aligned to T&amp;C v3</span></div>
   </div></div>
   <div class="slidewrap"><div class="stage" id="cv2">
     <div class="shead"><div class="eb">02 / 03 · INTERNAL</div><h2>VALIDATION PROCESS</h2><p>Collect → verify → confirm · five T&amp;C checks before any reward is paid · click any box for details</p></div>
-    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · post-16 Sep 2026</span><span>Internal · v15 · aligned to T&amp;C v3</span></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · post-16 Sep 2026</span><span>Internal · v16 · aligned to T&amp;C v3</span></div>
   </div></div>
   <div class="slidewrap"><div class="stage" id="cv3">
-    <div class="shead"><div class="eb">03 / 03 · INTERNAL + CLIENT</div><h2>REWARD FULFILMENT</h2><p>One verified list · <b class="g">Track B gold</b> runs alongside <b style="color:var(--teal)">Track A cashback</b> · click any box for details</p></div>
-    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · fulfilment</span><span>Internal · v15 · aligned to T&amp;C v3</span></div>
+    <div class="shead"><div class="eb">03 / 03 · INTERNAL + CLIENT</div><h2>REWARD FULFILMENT</h2><p>One winner list · <b class="g">Track B gold</b> runs alongside <b style="color:var(--teal)">Track A cashback</b> · click any box for details</p></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · fulfilment</span><span>Internal · v16 · aligned to T&amp;C v3</span></div>
   </div></div>
 
   <div class="ovl" id="ovl">
@@ -289,26 +289,26 @@ var E1=[
 
 /* ================= SLIDE 2 — VALIDATION ================= */
 var B2=[
- {x:60,y:168,w:1800,h:212,num:"1",n:"COLLECT THE DATA",c:"promotion closes · BO exports the eligible client list to ACQ"},
+ {x:60,y:168,w:1800,h:212,num:"1",n:"COLLECT THE DATA",c:"promotion closes · ACQ pulls from CRM · Data team supplies the detail"},
  {x:60,y:410,w:1800,h:370,num:"2",n:"VERIFY EVERY CLIENT",c:"five T&C checks applied before any reward is paid"},
- {x:60,y:810,w:1800,h:214,num:"3",n:"CONFIRM & HAND OFF",c:"verified list signed off to BO · fulfilment continues on Slide 03"}
+ {x:60,y:810,w:1800,h:214,num:"3",n:"CONFIRM & HAND OFF",c:"winner list sent to BO · BO credits per the list — Slide 03"}
 ];
 var N2=[
  {id:"tl2",t:"Validation window",s:"16 Sep → verify → ~15 b.days",type:"tl",x:1150,y:60,w:710,h:84,
   tt:"VALIDATION WINDOW · AFTER THE PROMO ENDS",
   dots:[{k:"",lab:"16 SEP",sub:"Promo ends"},{k:"a",lab:"VERIFY",sub:"this process"},{k:"c",lab:"~15 B.DAYS",sub:"cashback after verify"}],d:[
    ["16 September 2026","The promotion closes at 23:59:59 server time. Everything a client did is now frozen — validation works on this final picture."],
-   ["Verification — this slide","BO exports the eligible list, ACQ manually checks every client against the five T&C cards, and the verified list is confirmed back to BO. The T&C does not promise a fixed duration for this stage."],
+   ["Verification — this slide","ACQ pulls the promo data from the CRM, the Data team supplies the detailed records, ACQ manually checks every client against the five T&C cards, and the winner list is sent to BO. The T&C does not promise a fixed duration for this stage."],
    ["~15 business days after verification","Cashback is credited within approximately 15 business days AFTER the eligibility verification process is completed (T&C §5.3) — the clock starts at verification, not at promo end. In practice BO crediting is manual, roughly a day after the list is confirmed, and the T&C window is the safety buffer. Gold winners are separately emailed ~15 business days after the promo ends (§5.4)."]]},
  {id:"s2",t:"PROMO ENDS",s:"16 Sep 2026",type:"pill",x:110,y:259,w:200,h:62,d:[
    ["The trigger","At 23:59:59 server time on 16 September 2026 the promotion closes. No further deposits or trades can qualify, and each client\u2019s net deposit is measured as it stands at this moment."],
    ["What starts now","The internal clean-up: collect the data, verify every client, and only then release rewards. Nothing is paid automatically."]]},
- {id:"q1",t:"Request list from BO",s:"ACQ → BO",type:"p",x:430,y:255,w:300,h:70,d:[
-   ["What happens","ACQ asks BO to pull the promotion results — the list of every opted-in client who hit the mission requirements."],
-   ["Straight path, no middlemen","The confirmed flow is: BO provides the list → ACQ verifies → ACQ confirms → BO credits. No separate \u201CData team\u201D step exists in any source document."]]},
- {id:"qb",t:"BO exports eligible list",s:"tiers · deposits · timestamps",type:"sys",x:850,y:255,w:330,h:70,d:[
-   ["What happens","BO exports the system data for every participant: which mission tier they reached, their net deposits, eligible trading volume, and the completion timestamps."],
-   ["Why timestamps matter","The system timestamps are what later decide the first-3 gold winners — they travel with the list from this point onward (T&C §4.6, §5.4)."]]},
+ {id:"q1",t:"ACQ extracts from CRM",s:"direct pull · raw promo data",type:"p",x:430,y:255,w:300,h:70,d:[
+   ["What happens","ACQ pulls the promotion data straight out of the CRM — every opted-in participant and their recorded progress. No hand-off needed at this step: ACQ self-serves."],
+   ["Confirmed live process","Process owner\u2019s confirmed chain: ACQ extracts from CRM → Data team supplies detailed info → ACQ validates manually → winner list sent to BO → BO credits per the list."]]},
+ {id:"qd",t:"Data team provides detail",s:"on ACQ\u2019s request",type:"sys",x:850,y:255,w:330,h:70,d:[
+   ["What happens","ACQ raises a request to the Data team, which returns the detailed records behind the raw CRM pull — the per-client depth (deposits, eligible volume, mission-by-mission figures) needed for a proper validation."],
+   ["Why timestamps matter","The completion timestamps in this data set are what later decide the first-3 gold winners — they travel with the list from here onward (T&C §4.6, §5.4)."]]},
  {id:"c1",t:"1 · One redemption per client",s:"all accounts under one KYC = one entry",type:"chip",x:240,y:470,w:290,h:64,d:[
    ["The check","One redemption per client, full stop. A client holding two or three portal accounts under the same identity counts as a single participation, and rewards are capped at client level (T&C §4.2, §4.4)."],
    ["Plain example","Ali opens two portal accounts and completes the missions on both — he still receives one USD 35 cashback, not two."]]},
@@ -325,7 +325,7 @@ var N2=[
    ["The check","The qualifying net deposit must still be in place on 16 September 2026, or the rewards can be cancelled, adjusted or forfeited (T&C §4.3)."],
    ["Plain example","Deposit USD 300, finish all missions, withdraw USD 250 in early September — net deposit falls to USD 50 and the reward is voided."]]},
  {id:"q2",t:"ACQ manual validation",s:"human check before payout",type:"p",x:150,y:605,w:300,h:70,d:[
-   ["What happens","ACQ manually verifies every client on BO\u2019s list against the five check cards above. Money only moves after a human has signed off — nothing is credited automatically."],
+   ["What happens","ACQ manually verifies every client in the extracted data set against the five check cards above. Money only moves after a human has signed off — nothing is credited automatically."],
    ["Why manual","The CRM cannot lock eligible products or enforce these rules by itself, so enforceability rests on this operational check rather than system automation."]]},
  {id:"d3",t:"Passes all checks?",s:"TMGM final interpretation",type:"dec",x:560,y:590,w:220,h:100,d:[
    ["The decision","Clients who clear all five checks move to the verified eligible list. Anyone who fails a check — or shows abusive patterns — is excluded."],
@@ -333,20 +333,20 @@ var N2=[
  {id:"rj",t:"EXCLUDED",s:"abuse / ineligible",type:"pill",x:520,y:715,w:300,h:56,d:[
    ["Outcome","TMGM may reject, disqualify, terminate participation or deduct prizes without notice in cases of abuse or ineligibility (T&C §7)."],
    ["Common reasons","Duplicate identities claiming twice, volume built on hedged or sub-2-minute trades, net deposit funded by internal transfers or withdrawn early, or ineligible account types — Cent, Affiliate / Partner / CPA, ASIC-entity clients (§3.1)."]]},
- {id:"q3",t:"Verified eligible list",s:"tier + amounts per client",type:"p",x:170,y:880,w:300,h:70,d:[
-   ["What it contains","The final, human-checked list: each client, the mission tier they genuinely completed, the cashback owed (USD 5 / 15 / 35 cumulative), and the completion timestamps that identify the first-3 gold candidates."],
+ {id:"q3",t:"Winner list confirmed",s:"tier + amounts per client",type:"p",x:170,y:880,w:300,h:70,d:[
+   ["What it contains","The final, human-checked winner list: each client, the mission tier they genuinely completed, the cashback owed (USD 5 / 15 / 35 cumulative), and the completion timestamps that identify the first-3 gold candidates."],
    ["Why it matters","This single list is the source of truth for everything that gets paid — cashback and gold both trace back to it."]]},
- {id:"qc",t:"Confirm list to BO",s:"ACQ sign-off",type:"p",x:570,y:880,w:300,h:70,d:[
-   ["What happens","ACQ signs the verified list off back to BO. From the meeting: crediting is manual and typically follows about a day after the list is confirmed — though it can slip when BO is busy, which is exactly why the T&C quotes a business-day window instead of a date."]]},
+ {id:"qc",t:"Send winner list to BO",s:"ACQ hand-off",type:"p",x:570,y:880,w:300,h:70,d:[
+   ["What happens","ACQ sends the confirmed winner list to BO — the authorisation to pay. From the meeting: crediting is manual and typically follows about a day after the list lands, though it can slip when BO is busy, which is exactly why the T&C quotes a business-day window instead of a date."]]},
  {id:"hp",t:"READY FOR FULFILMENT",s:"continues on Slide 03",type:"pill",x:970,y:884,w:360,h:62,d:[
-   ["Hand-off","Validation is complete. BO now credits the cashback (~15 business days after verification, §5.3) and the gold track kicks off for the first-3 winners — both shown step by step on Slide 03."]]},
+   ["Hand-off","Validation is complete. BO now credits the cashback according to the winner list (~15 business days after verification, §5.3) and the gold track kicks off for the first-3 winners — both shown step by step on Slide 03."]]},
  {id:"br",t:"ONE LIST · TWO TRACKS",s:"cashback for all · gold for first 3 by timestamp",type:"chip",x:1430,y:884,w:390,h:62,d:[
-   ["One source of truth","The same verified list drives both reward tracks: every qualifying client gets their cashback, and the completion timestamps inside the list determine the three gold winners (T&C §4.6)."]]}
+   ["One source of truth","The same winner list drives both reward tracks: every qualifying client gets their cashback, and the completion timestamps inside the list determine the three gold winners (T&C §4.6)."]]}
 ];
 var E2=[
  {p:[["s2","r"],["q1","l"]]},
- {p:[["q1","r"],["qb","l"]]},
- {p:[["qb","r"],[1740,290],[1740,395],[110,395],[110,640],["q2","l"]]},
+ {p:[["q1","r"],["qd","l"]]},
+ {p:[["qd","r"],[1740,290],[1740,395],[110,395],[110,640],["q2","l"]]},
  {p:[["q2","r"],["d3","l"]]},
  {p:[["d3","r"],[1740,640],[1740,795],[110,795],[110,915],["q3","l"]],lab:"Yes",lx:800,ly:630},
  {p:[["d3","b"],["rj","t"]],lab:"No",lx:682,ly:706},
@@ -364,7 +364,7 @@ var E2=[
 
 /* ================= SLIDE 3 — REWARD FULFILMENT ================= */
 var B3=[
- {x:60,y:168,w:1800,h:150,num:"1",n:"KICK-OFF · ONE VERIFIED LIST",c:"the confirmed list from Slide 02 feeds both reward tracks at once"},
+ {x:60,y:168,w:1800,h:150,num:"1",n:"KICK-OFF · ONE WINNER LIST",c:"the winner list from Slide 02 feeds both reward tracks at once"},
  {x:60,y:348,w:1800,h:310,num:"A",n:"CASHBACK TRACK",c:"every qualifying client · runs concurrently with Track B",cls:"ta"},
  {x:60,y:688,w:1800,h:336,num:"B",n:"GOLD TRACK",c:"first 3 finishers only · runs concurrently with Track A",cls:"tb"}
 ];
@@ -375,23 +375,21 @@ var N3=[
    ["Cashback clock — anchored to verification","Cashback is credited within ~15 business days AFTER the eligibility verification process is completed (T&C §5.3) — not after the promo end. In practice BO crediting is manual, typically about a day after the list is confirmed; the T&C window is the safety buffer for busy periods."],
    ["Gold winner email — anchored to promo end","The first-3 winners are contacted at their registered email within ~15 business days after the promotion ENDS (T&C §5.4) — a different anchor from the cashback clock. The email carries the Reward Delivery Form."],
    ["Gold dispatch — anchored to delivery details","Once a winner returns the form and the details are verified, the 1g gold bar is dispatched within ~20 business days (T&C §5.4). No details returned → the prize may be forfeited."]]},
- {id:"s3",t:"VERIFIED LIST",s:"from Slide 02",type:"pill",x:110,y:234,w:220,h:62,d:[
-   ["The input","The final, human-checked list from the validation process: every qualifying client, the mission tier they genuinely completed, the cashback owed, and the completion timestamps that identify the first-3 gold candidates."],
+ {id:"s3",t:"WINNER LIST",s:"from Slide 02",type:"pill",x:110,y:234,w:220,h:62,d:[
+   ["The input","The confirmed winner list from the validation process: every qualifying client, the mission tier they genuinely completed, the cashback owed, and the completion timestamps that identify the first-3 gold candidates."],
    ["One source of truth","Everything paid on this slide — cashback and gold alike — traces back to this single list. Nothing is credited that is not on it."]]},
  {id:"cc3",t:"Top 3 get BOTH tracks",s:"concurrent · not either/or",type:"chip",x:400,y:233,w:380,h:66,d:[
    ["Concurrent, not a choice","Cashback and gold are two parallel rewards. A first-3 finisher receives the full USD 35 cashback AND the 1g gold bar (T&C §4.6)."],
    ["Plain example","Client finishing 2nd on 28 August: USD 35 cashback via Track A + 1g gold via Track B. Client finishing 4th: the same USD 35 cashback — only the gold is missed."]]},
- {id:"f1",t:"Send list to BO",s:"for crediting",type:"p",cls:"teal",x:202,y:435,w:280,h:70,d:[
-   ["What happens","ACQ hands BO the verified eligible client list — the sign-off that authorises crediting. BO works strictly from this list; no client is added or adjusted at this stage."]]},
- {id:"f2",t:"BO credits cashback",s:"to client's eligible account",type:"sys",x:624,y:435,w:330,h:70,d:[
-   ["What happens","The BO team credits the cashback directly into each eligible client\u2019s trading account. Crediting is manual — typically about a day after the list is confirmed, though it can slip when BO is busy, which is why the T&C quotes a business-day window rather than a date."],
+ {id:"f2",t:"BO credits cashback",s:"per the winner list",type:"sys",x:308,y:435,w:330,h:70,d:[
+   ["What happens","Working strictly from the winner list, the BO team credits the cashback directly into each eligible client\u2019s trading account. Crediting is manual — typically about a day after the list lands, though it can slip when BO is busy, which is why the T&C quotes a business-day window rather than a date."],
    ["Once credited","The cashback is unrestricted — the client can withdraw it or trade with it immediately (T&C §4.5)."]]},
- {id:"a2",t:"Client receives up to $35",s:"~15 b.days post-verification",type:"p",cls:"teal",x:1096,y:435,w:320,h:70,d:[
+ {id:"a2",t:"Client receives up to $35",s:"~15 b.days post-verification",type:"p",cls:"teal",x:885,y:435,w:320,h:70,d:[
    ["How much","USD 5 + 10 + 20 for Missions 1–3 — whatever the client completed, up to USD 35 in total."],
    ["When","Within ~15 business days AFTER the eligibility verification process is completed — not after promo end (T&C §5.3). Clients are notified at their registered email (§5.2)."]]},
- {id:"dA",t:"DONE",type:"pill",x:1558,y:439,w:160,h:62,d:[
+ {id:"dA",t:"DONE",type:"pill",x:1453,y:439,w:160,h:62,d:[
    ["Outcome","Every verified client holds their cashback, free to withdraw or trade. Track A is complete."]]},
- {id:"pd",t:"PENDING §4.5 — destination account",s:"highest eligible volume · awaiting MKTOP",type:"chip",cls:"warn",x:750,y:545,w:540,h:64,d:[
+ {id:"pd",t:"PENDING §4.5 — destination account",s:"highest eligible volume · awaiting MKTOP",type:"chip",cls:"warn",x:490,y:545,w:540,h:64,d:[
    ["The pending rule (§4.5)","Where a client holds more than one eligible account, the cashback goes to the single account with the HIGHEST eligible trading volume; ties or undetermined cases fall to TMGM\u2019s discretion."],
    ["Status","This destination logic is marked [PENDING MKTOP CONFIRMATION] in the T&C — awaiting Khai Xuan\u2019s confirmation before it is final. Until then, treat it as the working assumption, not a promise."]]},
  {id:"d2",t:"First 3 by 31 Aug?",s:"system timestamp",type:"dec",x:218,y:760,w:230,h:100,d:[
@@ -414,16 +412,15 @@ var N3=[
 ];
 var E3=[
  {p:[["s3","r"],["cc3","l"]]},
- {p:[["cc3","r"],[820,266],[820,333],[110,333],[110,470],["f1","l"]]},
+ {p:[["cc3","r"],[820,266],[820,333],[110,333],[110,470],["f2","l"]]},
  {p:[["cc3","r"],[820,266],[820,333],[110,333],[110,810],["d2","l"]]},
- {p:[["f1","r"],["f2","l"]]},
  {p:[["f2","r"],["a2","l"]]},
  {p:[["a2","r"],["dA","l"]]},
  {p:[["d2","r"],["b1","l"]],lab:"Yes",lx:462,ly:800},
  {p:[["b1","r"],["b2","l"]]},
  {p:[["b2","r"],["dB","l"]]},
  {p:[["d2","b"],["nE","t"]],lab:"No",lx:345,ly:900},
- {p:[[789,505],[789,525],[1020,525],[1020,545]],tether:true},
+ {p:[[473,505],[473,525],[760,525],[760,545]],tether:true},
  {p:[[1229,845],[1229,890],[880,890],[880,912]],tether:true}
 ];
 
