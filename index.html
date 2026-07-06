@@ -134,7 +134,7 @@
 <div class="bar">
   <div>
     <h1>Q3 MY NATIONAL DAY CHALLENGE</h1>
-    <div class="v">v16 · 5 Jul 2026 · T&amp;C v3 aligned</div>
+    <div class="v">v17 · 5 Jul 2026 · T&amp;C v3 aligned</div>
   </div>
   <div class="sp"></div>
   <div class="tabs" id="tabs">
@@ -148,15 +148,15 @@
 <div id="deck">
   <div class="slidewrap on"><div class="stage" id="cv1">
     <div class="shead"><div class="eb">01 / 03 · CLIENT SIDE</div><h2>CLIENT JOURNEY MAP</h2><p><b class="g">Gold route</b> = new client · <b class="b">Blue route</b> = existing client · click any box for details</p></div>
-    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · 1 Aug – 16 Sep 2026</span><span>Internal · v16 · aligned to T&amp;C v3</span></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · 1 Aug – 16 Sep 2026</span><span>Internal · v17 · aligned to T&amp;C v3</span></div>
   </div></div>
   <div class="slidewrap"><div class="stage" id="cv2">
-    <div class="shead"><div class="eb">02 / 03 · INTERNAL</div><h2>VALIDATION PROCESS</h2><p>Collect → verify → confirm · five T&amp;C checks before any reward is paid · click any box for details</p></div>
-    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · post-16 Sep 2026</span><span>Internal · v16 · aligned to T&amp;C v3</span></div>
+    <div class="shead"><div class="eb">02 / 03 · INTERNAL</div><h2>VALIDATION PROCESS</h2><p>Collect → verify → confirm · six T&amp;C checks before any reward is paid · click any box for details</p></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · post-16 Sep 2026</span><span>Internal · v17 · aligned to T&amp;C v3</span></div>
   </div></div>
   <div class="slidewrap"><div class="stage" id="cv3">
     <div class="shead"><div class="eb">03 / 03 · INTERNAL + CLIENT</div><h2>REWARD FULFILMENT</h2><p>One winner list · <b class="g">Track B gold</b> runs alongside <b style="color:var(--teal)">Track A cashback</b> · click any box for details</p></div>
-    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · fulfilment</span><span>Internal · v16 · aligned to T&amp;C v3</span></div>
+    <div class="sfoot"><span>TMGM · Q3 Malaysia National Day Challenge · fulfilment</span><span>Internal · v17 · aligned to T&amp;C v3</span></div>
   </div></div>
 
   <div class="ovl" id="ovl">
@@ -290,7 +290,7 @@ var E1=[
 /* ================= SLIDE 2 — VALIDATION ================= */
 var B2=[
  {x:60,y:168,w:1800,h:212,num:"1",n:"COLLECT THE DATA",c:"promotion closes · ACQ pulls from CRM · Data team supplies the detail"},
- {x:60,y:410,w:1800,h:370,num:"2",n:"VERIFY EVERY CLIENT",c:"five T&C checks applied before any reward is paid"},
+ {x:60,y:410,w:1800,h:370,num:"2",n:"VERIFY EVERY CLIENT",c:"six T&C checks applied before any reward is paid"},
  {x:60,y:810,w:1800,h:214,num:"3",n:"CONFIRM & HAND OFF",c:"winner list sent to BO · BO credits per the list — Slide 03"}
 ];
 var N2=[
@@ -298,7 +298,7 @@ var N2=[
   tt:"VALIDATION WINDOW · AFTER THE PROMO ENDS",
   dots:[{k:"",lab:"16 SEP",sub:"Promo ends"},{k:"a",lab:"VERIFY",sub:"this process"},{k:"c",lab:"~15 B.DAYS",sub:"cashback after verify"}],d:[
    ["16 September 2026","The promotion closes at 23:59:59 server time. Everything a client did is now frozen — validation works on this final picture."],
-   ["Verification — this slide","ACQ pulls the promo data from the CRM, the Data team supplies the detailed records, ACQ manually checks every client against the five T&C cards, and the winner list is sent to BO. The T&C does not promise a fixed duration for this stage."],
+   ["Verification — this slide","ACQ pulls the promo data from the CRM, the Data team supplies the detailed records, ACQ manually checks every client against the six T&C cards, and the winner list is sent to BO. The T&C does not promise a fixed duration for this stage."],
    ["~15 business days after verification","Cashback is credited within approximately 15 business days AFTER the eligibility verification process is completed (T&C §5.3) — the clock starts at verification, not at promo end. In practice BO crediting is manual, roughly a day after the list is confirmed, and the T&C window is the safety buffer. Gold winners are separately emailed ~15 business days after the promo ends (§5.4)."]]},
  {id:"s2",t:"PROMO ENDS",s:"16 Sep 2026",type:"pill",x:110,y:259,w:200,h:62,d:[
    ["The trigger","At 23:59:59 server time on 16 September 2026 the promotion closes. No further deposits or trades can qualify, and each client\u2019s net deposit is measured as it stands at this moment."],
@@ -309,26 +309,36 @@ var N2=[
  {id:"qd",t:"Data team provides detail",s:"on ACQ\u2019s request",type:"sys",x:850,y:255,w:330,h:70,d:[
    ["What happens","ACQ raises a request to the Data team, which returns the detailed records behind the raw CRM pull — the per-client depth (deposits, eligible volume, mission-by-mission figures) needed for a proper validation."],
    ["Why timestamps matter","The completion timestamps in this data set are what later decide the first-3 gold winners — they travel with the list from here onward (T&C §4.6, §5.4)."]]},
- {id:"c1",t:"1 · One redemption per client",s:"all accounts under one KYC = one entry",type:"chip",x:240,y:470,w:290,h:64,d:[
-   ["The check","One redemption per client, full stop. A client holding two or three portal accounts under the same identity counts as a single participation, and rewards are capped at client level (T&C §4.2, §4.4)."],
-   ["Plain example","Ali opens two portal accounts and completes the missions on both — he still receives one USD 35 cashback, not two."]]},
- {id:"c2",t:"2 · Volume aggregated",s:"lots summed across the client's accounts",type:"chip",x:562,y:470,w:290,h:64,d:[
-   ["The check","Trading volume is added up across every account under one KYC identity when assessing the missions (T&C §4.4)."],
-   ["Plain example","1.5 lots of XAUUSD on account A plus 0.5 lots on account B = 2 lots total — Mission 1\u2019s volume requirement is met."]]},
- {id:"c3",t:"3 · Internal transfers excluded",s:"net deposit = in − transfers − out",type:"chip",x:884,y:470,w:290,h:64,d:[
-   ["The check","Net deposit = deposits − internal transfers − withdrawals. Money moved between the client\u2019s own TMGM accounts does not count as a deposit (T&C §4.3)."],
-   ["Plain example","Siti \u201Cdeposits\u201D USD 300 by transferring it from her other TMGM account — her net deposit is still USD 0 for this promotion."]]},
- {id:"c4",t:"4 · Genuine trades only",s:"no hedging · ≥ 2-min hold · eligible products",type:"chip",x:1206,y:470,w:290,h:64,d:[
-   ["The check","Hedged, offsetting or otherwise non-genuine trades are excluded. Each eligible trade must be on an eligible product (XAU / XAG / XPT / BTC at 1/10), held at least 2 minutes, opened and closed within the period (T&C §4.4)."],
-   ["Plain example","A 30-second scalp on XAUUSD, or a buy-and-sell hedge opened together, adds zero lots to the missions."]]},
- {id:"c5",t:"5 · Deposit maintained",s:"qualifying amount stays until 16 Sep",type:"chip",x:1528,y:470,w:290,h:64,d:[
-   ["The check","The qualifying net deposit must still be in place on 16 September 2026, or the rewards can be cancelled, adjusted or forfeited (T&C §4.3)."],
-   ["Plain example","Deposit USD 300, finish all missions, withdraw USD 250 in early September — net deposit falls to USD 50 and the reward is voided."]]},
+ {id:"c1",t:"1 · Eligible & opted in",s:"MY · KYC · no Cent/IB/CPA/ASIC",type:"chip",x:240,y:470,w:244,h:64,d:[
+   ["The check","Before anything else, confirm the person is allowed to play: registered country of residence is Malaysia, KYC fully verified, a portal account plus at least one MT4/MT5 live account, and a completed opt-in to the Promotion (T&C §3). Then confirm the account TYPE — Cent accounts, Affiliate / Partner / CPA accounts, ASIC-entity clients, or anything TMGM designates, are not eligible (§3.1)."],
+   ["Plain example","An introducing partner completes every mission perfectly — still excluded, because Affiliate / Partner / CPA accounts cannot participate (Table B, row 8). Equally, a client who deposited and traded but never clicked Sign Up Now has nothing to validate: activity before opt-in does not count (§2, §5.1)."],
+   ["Why it comes first","Every later card measures HOW the client played. This one asks WHO is playing — checking behaviour on an ineligible account is wasted work, so status is gate zero."]]},
+ {id:"c2",t:"2 · One redemption / client",s:"one KYC identity = one entry",type:"chip",x:508,y:470,w:244,h:64,d:[
+   ["The check","One redemption per client, full stop. Multiple portal accounts under the same identity are treated as a single participation, and rewards are capped at client level (T&C §4.2, §4.4)."],
+   ["Plain example","Ali runs two portal accounts and completes the missions on both — he receives one USD 35 cashback, not two. The duplicate is folded into a single entry, not treated as abuse by itself."],
+   ["What ACQ looks at","The same KYC identity appearing behind several accounts — matching name, ID document, contact details. Merge into one entry; outright multi-identity abuse escalates under §7 instead."]]},
+ {id:"c3",t:"3 · Volume aggregated",s:"lots summed across accounts",type:"chip",x:776,y:470,w:244,h:64,d:[
+   ["The check","Trading volume is summed across every Participating Account under one verified client profile when assessing the missions (T&C §4.4)."],
+   ["Plain example","1.5 lots of XAUUSD on account A plus 0.5 lots on account B = 2 lots in total — Mission 1\u2019s volume requirement is met even though neither account got there alone."],
+   ["The flip side","Aggregation helps the client reach a tier, but it pairs with card 2: however many accounts contribute, the reward stays one per client."]]},
+ {id:"c4",t:"4 · No internal transfers",s:"net = in − transfers − out",type:"chip",x:1044,y:470,w:244,h:64,d:[
+   ["The check","Net Deposit = deposits − internal transfers − withdrawals during the Promotion Period. Money moved between the client\u2019s own TMGM accounts never counts as a deposit — and only deposits made AFTER opt-in qualify (T&C §4.3, §5.1)."],
+   ["Plain example","Siti \u201Cdeposits\u201D USD 300 by transferring it from her other TMGM account — her qualifying net deposit is still USD 0 (Table B, row 6). Fresh external funds are what count."],
+   ["What ACQ looks at","The funding source on every deposit line — external gateway versus internal ledger movement — and each deposit\u2019s timestamp versus the client\u2019s opt-in time."]]},
+ {id:"c5",t:"5 · Genuine trades only",s:"no hedge · ≥2 min · listed only",type:"chip",x:1312,y:470,w:244,h:64,d:[
+   ["The check","Only genuine trades on eligible products count: XAUUSD / XAGUSD / XPTUSD at full weight, BTCUSD at 1/10 of a lot. Each trade must be held ≥ 2 minutes and be opened AND closed within the Promotion Period — positions opened before the period, or before the client\u2019s registration, do not count (T&C §4.4)."],
+   ["Plain example","A 30-second scalp on XAUUSD adds zero lots (Table B, row 7). Five lots of EURUSD add zero lots too — Forex is not an Eligible Product (Table B, row 2). A buy-and-sell hedge across related accounts is stripped out entirely."],
+   ["What ACQ looks at","Open/close timestamps (≥ 2 minutes, inside the period, after opt-in), the product whitelist, the BTCUSD 1/10 weighting, and mirror-position patterns across related accounts."]]},
+ {id:"c6",t:"6 · Deposit maintained",s:"stays until 16 Sep 2026",type:"chip",x:1580,y:470,w:244,h:64,d:[
+   ["The check","The qualifying Net Deposit must still be in place at 16 September 2026, 23:59:59 server time — otherwise the corresponding reward may be cancelled, adjusted or forfeited (T&C §4.3)."],
+   ["Plain example","Deposit USD 300, finish all three missions, then withdraw USD 250 in early September — net deposit falls to USD 50 and the reward is voided (Table B, row 5). The money must stay put to the end."],
+   ["What ACQ looks at","The end-of-period net-deposit balance against each tier\u2019s requirement — a mission completed earlier in the period does not survive a later withdrawal below the line."]]},
  {id:"q2",t:"ACQ manual validation",s:"human check before payout",type:"p",x:150,y:605,w:300,h:70,d:[
-   ["What happens","ACQ manually verifies every client in the extracted data set against the five check cards above. Money only moves after a human has signed off — nothing is credited automatically."],
+   ["What happens","ACQ manually verifies every client in the extracted data set against the six check cards above. Money only moves after a human has signed off — nothing is credited automatically."],
+   ["Order of work","First recompute each client\u2019s tier — cumulative net deposit AND volume, both conditions, missions in sequence (§4.1–§4.2) — then run the six integrity cards left to right, status first."],
    ["Why manual","The CRM cannot lock eligible products or enforce these rules by itself, so enforceability rests on this operational check rather than system automation."]]},
  {id:"d3",t:"Passes all checks?",s:"TMGM final interpretation",type:"dec",x:560,y:590,w:220,h:100,d:[
-   ["The decision","Clients who clear all five checks move to the verified eligible list. Anyone who fails a check — or shows abusive patterns — is excluded."],
+   ["The decision","Clients who clear all six checks move to the confirmed winner list. Anyone who fails a check — or shows abusive patterns — is excluded."],
    ["Borderline cases","TMGM holds final interpretation of the T&C (§7); ambiguous cases are decided at TMGM\u2019s discretion rather than paid by default."]]},
  {id:"rj",t:"EXCLUDED",s:"abuse / ineligible",type:"pill",x:520,y:715,w:300,h:56,d:[
    ["Outcome","TMGM may reject, disqualify, terminate participation or deduct prizes without notice in cases of abuse or ineligibility (T&C §7)."],
@@ -353,12 +363,13 @@ var E2=[
  {p:[["q3","r"],["qc","l"]]},
  {p:[["qc","r"],["hp","l"]]},
  {p:[[300,568],[300,605]],tether:true},
- {p:[[300,568],[1673,568]],tether:true},
- {p:[[385,534],[385,568]],tether:true},
- {p:[[707,534],[707,568]],tether:true},
- {p:[[1029,534],[1029,568]],tether:true},
- {p:[[1351,534],[1351,568]],tether:true},
- {p:[[1673,534],[1673,568]],tether:true},
+ {p:[[300,568],[1702,568]],tether:true},
+ {p:[[362,534],[362,568]],tether:true},
+ {p:[[630,534],[630,568]],tether:true},
+ {p:[[898,534],[898,568]],tether:true},
+ {p:[[1166,534],[1166,568]],tether:true},
+ {p:[[1434,534],[1434,568]],tether:true},
+ {p:[[1702,534],[1702,568]],tether:true},
  {p:[[1330,915],[1430,915]],tether:true}
 ];
 
